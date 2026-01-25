@@ -1,0 +1,20 @@
+name: Validate Skill
+
+on:
+  push:
+    paths:
+      - "**/SKILL.md"
+  pull_request:
+    paths:
+      - "**/SKILL.md"
+
+jobs:
+  validate:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate SKILL.md
+        uses: Flash-Brew-Digital/validate-skill@v1
+        with:
+          path: ./my-skill

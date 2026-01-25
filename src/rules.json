@@ -1,0 +1,99 @@
+{
+  "$schema": "./rules.schema.json",
+  "SKILL_RULES": {
+    "name-required": {
+      "field": "name",
+      "type": "error",
+      "description": "Name field is required"
+    },
+    "name-length": {
+      "field": "name",
+      "type": "error",
+      "description": "Name must be 1-64 characters"
+    },
+    "name-format": {
+      "field": "name",
+      "type": "error",
+      "description": "Name must be lowercase alphanumeric with hyphens and no leading/trailing/consecutive hyphens"
+    },
+    "name-match-directory": {
+      "field": "name",
+      "type": "error",
+      "description": "Name must match the parent directory name"
+    },
+    "description-required": {
+      "field": "description",
+      "type": "error",
+      "description": "Description field is required"
+    },
+    "description-length": {
+      "field": "description",
+      "type": "error",
+      "description": "Description must be 1-1024 characters"
+    },
+    "description-quality": {
+      "field": "description",
+      "type": "warning",
+      "description": "Description should be at least 50 characters",
+      "suggestion": "Add more detail about what the skill does and when to use it, so agents can better understand its purpose"
+    },
+    "compatibility-format": {
+      "field": "compatibility",
+      "type": "error",
+      "description": "Compatibility must be a string"
+    },
+    "compatibility-length": {
+      "field": "compatibility",
+      "type": "error",
+      "description": "Compatibility must be 1-500 characters if provided"
+    },
+    "metadata-format": {
+      "field": "metadata",
+      "type": "error",
+      "description": "Metadata must be a key-value mapping with string values"
+    },
+    "license-format": {
+      "field": "license",
+      "type": "error",
+      "description": "License must be a string"
+    },
+    "allowed-tools-format": {
+      "field": "allowed-tools",
+      "type": "error",
+      "description": "Allowed-tools must be a space-delimited string"
+    },
+    "body-empty": {
+      "field": "body",
+      "type": "warning",
+      "description": "SKILL.md body is empty",
+      "suggestion": "Add tips, instructions, etc. for agents"
+    },
+    "body-length": {
+      "field": "body",
+      "type": "warning",
+      "description": "SKILL.md body exceeds 500 lines",
+      "suggestion": "Move detailed content to reference files"
+    },
+    "body-progressive-disclosure": {
+      "field": "body",
+      "type": "warning",
+      "description": "Long SKILL.md with no supporting directories",
+      "suggestion": "Consider using references/ or scripts/ for progressive disclosure"
+    },
+    "reference-exists": {
+      "field": "references",
+      "type": "error",
+      "description": "Referenced file must exist"
+    },
+    "directory-required": {
+      "field": "structure",
+      "type": "error",
+      "description": "Required directory must exist"
+    },
+    "unknown-field": {
+      "field": "frontmatter",
+      "type": "warning",
+      "description": "Unknown field in frontmatter"
+    }
+  }
+}

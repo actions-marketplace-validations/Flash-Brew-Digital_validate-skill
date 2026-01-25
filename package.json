@@ -1,0 +1,51 @@
+{
+  "name": "validate-skill",
+  "version": "0.0.0",
+  "description": "GitHub Action to validate SKILL.md files against the Agent Skills specification",
+  "keywords": [
+    "agent-skills",
+    "github-action",
+    "skill-md",
+    "validation"
+  ],
+  "homepage": "https://github.com/Flash-Brew-Digital/validate-skill",
+  "bugs": {
+    "url": "https://github.com/Flash-Brew-Digital/validate-skill/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Ben Sabic",
+    "url": "https://bensabic.ca"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Flash-Brew-Digital/validate-skill.git"
+  },
+  "publisher": "Flash Brew Digital",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist",
+    "test": "tsx test/test.ts",
+    "type-check": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "bump-deps": "npx npm-check-updates -u -p pnpm && pnpm install"
+  },
+  "dependencies": {
+    "@actions/core": "^2.0.2",
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.12",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.0.10",
+    "@vercel/ncc": "^0.38.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "ultracite": "7.0.12"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

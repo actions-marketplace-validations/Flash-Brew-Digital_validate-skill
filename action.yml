@@ -1,0 +1,41 @@
+name: "Validate Skill"
+description: "Validates a SKILL.md file against the Agent Skills specification (agentskills.io)"
+author: "Ben Sabic"
+
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  path:
+    description: "Path to the skill directory containing SKILL.md"
+    required: false
+    default: "."
+  fail-on-warning:
+    description: "Treat warnings as errors"
+    required: false
+    default: "false"
+  ignore-rules:
+    description: 'Comma-separated list of rule IDs to ignore (e.g., "name-match-directory,description-quality")'
+    required: false
+    default: ""
+  enforce-directories:
+    description: 'Comma-separated list of directories the skill must include (e.g., "scripts,references")'
+    required: false
+    default: ""
+  validate-references:
+    description: "Check that file references in SKILL.md actually exist"
+    required: false
+    default: "false"
+
+outputs:
+  valid:
+    description: "Whether the SKILL.md is valid (true/false)"
+  errors:
+    description: "JSON array of validation errors"
+  warnings:
+    description: "JSON array of validation warnings"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

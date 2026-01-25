@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Skill Validation Rules",
+  "description": "Schema for defining validation rules used by the validate-skill GitHub Action",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Reference to the JSON schema"
+    },
+    "SKILL_RULES": {
+      "type": "object",
+      "description": "Map of rule IDs to rule definitions",
+      "additionalProperties": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "required": ["SKILL_RULES"],
+  "additionalProperties": false,
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "description": "A validation rule definition",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "The field or category this rule validates",
+          "enum": [
+            "name",
+            "description",
+            "license",
+            "compatibility",
+            "metadata",
+            "allowed-tools",
+            "body",
+            "references",
+            "structure",
+            "frontmatter"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "Severity level of the rule violation",
+          "enum": ["error", "warning"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the rule"
+        },
+        "suggestion": {
+          "type": "string",
+          "description": "Suggested fix or improvement (typically used for warnings)"
+        }
+      },
+      "required": ["field", "type", "description"],
+      "additionalProperties": false
+    }
+  }
+}
